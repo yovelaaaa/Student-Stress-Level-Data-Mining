@@ -1,9 +1,9 @@
 {
   "Random Forest": {
     "class_weight": "balanced_subsample",
-    "max_depth": 10,
+    "max_depth": null,
     "min_samples_leaf": 5,
-    "n_estimators": 400
+    "n_estimators": 200
   },
   "Naive Bayes": {
     "priors": [
@@ -16,7 +16,7 @@
   "Decision Tree": {
     "class_weight": "balanced",
     "criterion": "entropy",
-    "max_depth": 10,
+    "max_depth": null,
     "min_samples_leaf": 1
   },
   "SVM": {
