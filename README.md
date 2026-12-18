@@ -1,6 +1,6 @@
 # Student-Stress-Level-Data-Mining
 
-This repository contains the final project for BINUS COMP6140001 Data Mining (Group 2). The project applies the Knowledge Discovery in Databases (KDD) process to a self-reported survey of university students in Bangladesh and trains supervised classifiers to predict each student's stress level as Low, Medium, or High. The goal is to help university counselling units identify students at risk early so that preventive support can be offered before stress escalates. Five models are compared (Dummy baseline, Random Forest, Gaussian Naive Bayes, Decision Tree, SVM, and XGBoost), with macro F1 as the primary metric and High-stress recall as the secondary metric, because missing a high-stress student is the costliest error.
+This repository contains the final project for BINUS COMP6140001 Data Mining (Group 2). The project applies the Knowledge Discovery in Databases (KDD) process to a self-reported survey of university students in Bangladesh and trains supervised classifiers to predict each student's stress level as Low, Medium, or High. The goal is to help university counselling units identify students at risk early so that preventive support can be offered before stress escalates. Five models are compared (Random Forest, Gaussian Naive Bayes, Decision Tree, SVM, and XGBoost), with macro F1 as the primary metric and High-stress recall as the secondary metric, because missing a high-stress student is the costliest error.
 
 ## 2. Group Members
 
@@ -92,11 +92,9 @@ The project follows the KDD process.
 5. **Interpretation and Evaluation.** Models are scored on the held-out test set and analysed.
    - Accuracy, macro precision, macro recall, and macro F1.
    - High-class recall and precision.
-   - ROC-AUC (one-vs-rest).
    - Confusion matrices and analysis of missed High-stress students.
-   - ROC and precision-recall curves.
    - Train versus test comparison to check overfitting.
-   - Feature importance (Random Forest and XGBoost), permutation importance, and Decision Tree rules.
+   - Feature importance (Random Forest and XGBoost) and permutation importance.
 
 ## 6. Models
 
@@ -134,14 +132,13 @@ All numbers below come from `results/` (test set: 600 students, 65 High; stratif
 
 ### Test-set comparison (tuned models)
 
-| Model | Accuracy | Macro Precision | Macro Recall | **Macro F1** | High Recall | High Precision | ROC-AUC (OvR) |
+| Model | Accuracy | Macro Precision | Macro Recall | **Macro F1** | High Recall | High Precision |
 |---|---|---|---|---|---|---|---|
-| Dummy (majority class) | 0.477 | 0.159 | 0.333 | 0.215 | 0.000 | 0.000 | 0.500 |
-| Random Forest | 0.867 | 0.872 | 0.827 | 0.846 | 0.708 | 0.885 | 0.963 |
-| Naive Bayes | 0.912 | 0.860 | 0.924 | 0.883 | 0.954 | 0.667 | 0.977 |
-| Decision Tree | 0.713 | 0.681 | 0.710 | 0.693 | 0.692 | 0.570 | 0.793 |
-| **SVM (linear, C=10)** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** |
-| XGBoost | 0.912 | 0.891 | 0.904 | 0.897 | 0.877 | 0.826 | 0.985 |
+| Random Forest | 0.867 | 0.872 | 0.827 | 0.846 | 0.708 | 0.885 |
+| Naive Bayes | 0.912 | 0.860 | 0.924 | 0.883 | 0.954 | 0.667 |
+| Decision Tree | 0.713 | 0.681 | 0.710 | 0.693 | 0.692 | 0.570 | 
+| **SVM (linear, C=10)** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | **1.000** | 
+| XGBoost | 0.912 | 0.891 | 0.904 | 0.897 | 0.877 | 0.826 | 
 
 ### 5-fold CV macro F1 on the training set (mean ± std)
 
@@ -164,7 +161,6 @@ Best hyperparameters are in `results/best_params.json`.
 - **Stress drivers:** Screen time, assignment load, exam frequency, social media use and anxiety raise stress. Family support, sleep and physical exercise lower it. Age, gender, study hours, attendance, peer pressure, tuition, family income and university type have **no** effect.
 - **Imbalance handling matters:** Untuned models catch few High-stress students (CV High recall 0.25 for Naive Bayes, 0.30 for Random Forest). Balanced class weights or priors raise this to 0.91 and 0.65.
 - **Error pattern:** Every missed High-stress student is predicted as **Medium**; no model ever predicts High as Low. Tree models handle a weighted-sum rule poorly: the Decision Tree has the largest train–test gap (0.246).
-- **Recommendations for counselling units:** Screen for heavy screen time and social media use, high exam and assignment load, and high anxiety. Strengthen family-support and sleep-hygiene programmes. Because errors only fall on the High/Medium border, also follow up on students predicted Medium who sit close to that boundary.
 
 ## 9. Repository Structure
 
@@ -226,9 +222,9 @@ Select the kernel **Python (student-stress)** when the notebook opens.
 
 | Item | Link |
 |------|------|
-| Presentation slides | _TBD_ |
+| Presentation slides | (https://canva.link/awteyveu8zxk8ge)|
 | Dataset | [Mendeley Data, rc5htd5dfr/1](https://data.mendeley.com/datasets/rc5htd5dfr/1) |
-| Source code | _TBD (GitHub repository link)_ |
+| Source code | (https://github.com/yovelaaaa/Student-Stress-Level-Data-Mining) |
 
 ## 12. References
 
