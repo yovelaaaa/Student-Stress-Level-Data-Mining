@@ -2,6 +2,22 @@
 
 This repository contains the final project for BINUS COMP6140001 Data Mining (Group 2). The project applies the Knowledge Discovery in Databases (KDD) process to a self-reported survey of university students in Bangladesh and trains supervised classifiers to predict each student's stress level as Low, Medium, or High. The goal is to help university counselling units identify students at risk early so that preventive support can be offered before stress escalates. Five models are compared (Random Forest, Gaussian Naive Bayes, Decision Tree, SVM, and XGBoost), with macro F1 as the primary metric and High-stress recall as the secondary metric, because missing a high-stress student is the costliest error.
 
+## 1. Run the web app
+
+Use Node.js 22.13 or later. Open the local address Vite prints.
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+The landing page offers three sample profiles. Choose a quiet weekend, a late study night or exam week to load its inputs. Reset restores the selected example. The predictor starts with the linear SVM. Change the eight inputs, then choose **Compare models** to see all five predictions for the same profile. The experiment page shows the archived test scores, cross-validation results and feature importance. Predictions run in the browser. The app does not send profile values to a server.
+
+The notebook trained on 16 predictors. The app fixes the eight with zero SVM permutation importance at their training medians or modes. Other models can use those inputs. The survey labels follow an exact scoring rule, so the app is a classroom demonstration and cannot assess a person's health.
+
+Run `npm test` for prediction checks and `npm run build` to produce `web/dist`. To regenerate the bundled models, run `.venv/bin/python scripts/export_models.py` at the repository root after setting up the Python environment. The exporter runs setup cells from the trusted notebook and uses the saved best parameters. It compares JavaScript and Python predictions on all 600 test profiles with the same eight fixed inputs. The repository contains no original fitted checkpoints. Local refits can differ slightly from archived scores.
+
 ## 2. Group Members
 
 | No | Name | NIM |
@@ -155,7 +171,7 @@ Best hyperparameters are in `results/best_params.json`.
 ### Key findings
 
 - **Best model: the linear SVM.** It has the best CV macro F1 and test macro F1, and it misses 0 of the 65 High-stress students. XGBoost (macro F1 0.897, High recall 0.877) is the strongest non-linear model.
-- **Why the SVM is perfect:** `Stress_Score` turns out to be an exact linear function of 8 of the 15 predictors. This holds for all 3,000 rows:
+- **Why the SVM is perfect:** `Stress_Score` turns out to be an exact linear function of 8 of the 16 predictors. This holds for all 3,000 rows:
   `Stress_Score = Exam_Frequency + Assignment_Load + Social_Media_Use + Screen_Time + Anxiety_Level − Sleep_Hours − Family_Support − 2·Physical_Exercise(Yes)`
   Since `Stress_Level` is a threshold of that score, the classes can be separated by straight lines, and a linear model recovers the rule exactly. This is not leakage: `Stress_Score` is dropped and the train and test sets don't overlap. It is, however, strong evidence that the dataset is **synthetic or rule-generated**. Further signs: timestamps are evenly spaced, features are near-uniform with near-zero correlation, and some rows are inconsistent (social media hours above total screen time). Treat the 1.000 as an upper bound, not as how the model would perform on real data.
 - **Stress drivers:** Screen time, assignment load, exam frequency, social media use and anxiety raise stress. Family support, sleep and physical exercise lower it. Age, gender, study hours, attendance, peer pressure, tuition, family income and university type have **no** effect.
